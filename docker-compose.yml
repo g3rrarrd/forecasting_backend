@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: forecasting_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: forecasting_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: P3ndul0_L0v3r
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
